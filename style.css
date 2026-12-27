@@ -1,24 +1,36 @@
 
-/* Google Font */
+/* =====================================
+   1. GOOGLE FONT AND CSS VARIABLES
+===================================== */
+
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
 
+:root {
+    --primary-color: #1b4332;
+    --secondary-color: #2d6a4f;
+    --accent-color: #95d5b2;
+    --background-color: #f4f7f6;
+    --text-color: #333333;
+    --card-color: #ffffff;
+    --border-color: #cccccc;
+}
 
-/* Common Styling */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-body {
-    font-family: 'Poppins', sans-serif;
-    background-color: #f4f7f6;
-    color: #333;
-    line-height: 1.6;
-}
-
 html {
     scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    transition: background 0.3s, color 0.3s;
 }
 
 .container {
@@ -28,13 +40,17 @@ html {
 }
 
 h2 {
-    color: #1b4332;
+    color: var(--primary-color);
     margin-bottom: 20px;
 }
 
-/* Header */
+
+/* =====================================
+   2. HEADER
+===================================== */
+
 header {
-    background-color: #1b4332;
+    background: var(--primary-color);
     color: white;
     padding: 25px 0;
     text-align: center;
@@ -44,27 +60,58 @@ header h1 {
     margin-bottom: 8px;
 }
 
-/* Navigation - Flexbox */
-nav {
+
+/* =====================================
+   3. DESKTOP NAVIGATION - FLEXBOX
+===================================== */
+
+.navbar {
+    width: 90%;
+    max-width: 1100px;
+    margin: 20px auto 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.nav-menu {
     display: flex;
     justify-content: center;
     align-items: center;
-    flex-wrap: wrap;
     gap: 25px;
-    margin-top: 20px;
+    list-style: none;
 }
 
-nav a {
+.nav-menu a {
     color: white;
     text-decoration: none;
     font-weight: 500;
 }
 
-nav a:hover {
-    color: #95d5b2;
+.nav-menu a:hover {
+    color: var(--accent-color);
 }
 
-/* Main Sections */
+.menu-toggle {
+    display: none;
+}
+
+#theme-toggle {
+    background: var(--secondary-color);
+    color: white;
+    padding: 10px 16px;
+    border: 1px solid white;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+
+/* =====================================
+   4. ABOUT SECTION
+===================================== */
+
 section {
     padding: 45px 0;
 }
@@ -79,9 +126,14 @@ section {
     object-fit: cover;
     border-radius: 50%;
     margin: 20px 0;
+    border: 4px solid var(--accent-color);
 }
 
-/* Skills - Grid */
+
+/* =====================================
+   5. SKILLS - CSS GRID
+===================================== */
+
 .skills-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -89,14 +141,18 @@ section {
 }
 
 .skill-card {
-    background-color: white;
+    background: var(--card-color);
     padding: 20px;
     text-align: center;
     border-radius: 10px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.08);
 }
 
-/* Projects - Grid */
+
+/* =====================================
+   6. PROJECTS - CSS GRID
+===================================== */
+
 .projects-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -104,61 +160,153 @@ section {
 }
 
 .project-card {
-    background-color: white;
+    background: var(--card-color);
     padding: 22px;
     border-radius: 10px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.08);
 }
 
 .project-card h3 {
-    color: #2d6a4f;
+    color: var(--secondary-color);
     margin-bottom: 10px;
 }
 
-/* Education */
+.project-card a {
+    color: var(--secondary-color);
+    font-weight: 600;
+}
+
+
+/* =====================================
+   7. EDUCATION
+===================================== */
+
 #education {
-    background-color: #e9f5ee;
+    background: #e9f5ee;
     padding: 40px 5%;
 }
 
-/* Contact Form */
+
+/* =====================================
+   8. CONTACT FORM
+===================================== */
+
 form {
     max-width: 500px;
     margin: auto;
 }
 
-input, textarea {
+form label {
+    display: block;
+    font-weight: 500;
+    margin-top: 12px;
+}
+
+input,
+textarea {
+    display: block;
     width: 100%;
     padding: 12px;
-    margin: 8px 0 15px;
-    border: 1px solid #ccc;
+    margin: 8px 0;
+    border: 1px solid var(--border-color);
     border-radius: 6px;
     font-family: inherit;
+    font-size: 15px;
+}
+
+textarea {
+    resize: vertical;
 }
 
 button {
-    background-color: #2d6a4f;
+    background: var(--secondary-color);
     color: white;
     padding: 12px 25px;
     border: none;
     border-radius: 6px;
     cursor: pointer;
+    font-family: inherit;
 }
 
 button:hover {
-    background-color: #1b4332;
+    background: var(--primary-color);
 }
 
-/* Footer */
+
+/* =====================================
+   9. FORM ERROR AND SUCCESS MESSAGES
+===================================== */
+
+.error-message {
+    display: block;
+    color: #dc2626;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.success-message {
+    color: #15803d;
+    font-weight: 600;
+    margin-top: 15px;
+}
+
+input[aria-invalid="true"],
+textarea[aria-invalid="true"] {
+    border: 2px solid #dc2626;
+}
+
+
+/* =====================================
+   10. FOOTER
+===================================== */
+
 footer {
-    background-color: #1b4332;
+    background: var(--primary-color);
     color: white;
     text-align: center;
     padding: 20px;
 }
 
-/* Tablet Responsive */
+
+/* =====================================
+   11. DARK MODE
+===================================== */
+
+body.dark-mode {
+    --background-color: #121212;
+    --text-color: #f5f5f5;
+    --card-color: #252525;
+    --border-color: #555555;
+    --primary-color: #183c2b;
+    --secondary-color: #2d6a4f;
+}
+
+body.dark-mode h2,
+body.dark-mode .project-card h3 {
+    color: #95d5b2;
+}
+
+body.dark-mode #education {
+    background: #202c25;
+}
+
+body.dark-mode input,
+body.dark-mode textarea {
+    background: #252525;
+    color: white;
+}
+
+body.dark-mode .nav-menu a {
+    color: white;
+}
+
+
+/* =====================================
+   12. TABLET RESPONSIVE - 900px
+===================================== */
+
 @media (max-width: 900px) {
+
     .skills-grid {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -166,13 +314,73 @@ footer {
     .projects-grid {
         grid-template-columns: repeat(2, 1fr);
     }
+
+    .navbar {
+        gap: 15px;
+    }
+
+    .nav-menu {
+        gap: 15px;
+    }
+
 }
 
-/* Mobile Responsive */
+
+/* =====================================
+   13. MOBILE RESPONSIVE - 600px
+===================================== */
+
 @media (max-width: 600px) {
-    nav {
-        flex-direction: column;
+
+    header {
+        padding: 20px 10px;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+
+    .navbar {
+        flex-direction: row;
+        justify-content: space-between;
         gap: 12px;
+    }
+
+    /* Show hamburger button */
+
+    .menu-toggle {
+        display: block;
+        font-size: 25px;
+        padding: 7px 14px;
+    }
+
+    /* Hide menu initially */
+
+    .nav-menu {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        gap: 0;
+        background: var(--primary-color);
+        border-radius: 8px;
+        padding: 10px;
+    }
+
+    /* Show menu after clicking */
+
+    .nav-menu.active {
+        display: flex;
+    }
+
+    .nav-menu li {
+        width: 100%;
+        text-align: center;
+        padding: 10px;
+    }
+
+    #theme-toggle {
+        font-size: 12px;
+        padding: 9px 12px;
     }
 
     .skills-grid {
@@ -187,7 +395,9 @@ footer {
         padding: 30px 0;
     }
 
-    header h1 {
-        font-size: 24px;
+    #about img {
+        width: 130px;
+        height: 130px;
     }
+
 }
